@@ -110,7 +110,7 @@ export default function Home() {
                 <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {STATS.map((s) => (
                     <div key={s.label} className="rounded-xl bg-[#fbf8ef]/70 backdrop-blur border border-[#2f5d3a]/10 px-3 py-2 sm:px-4 sm:py-3">
-                      <div className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-semibold text-[#2f5d3a] tabular-nums">{s.value}</div>
+                      <div className="text-2xl sm:text-3xl font-semibold text-[#2f5d3a] tabular-nums lining-nums">{s.value}</div>
                       <div className="text-[10px] sm:text-xs text-[#6b5a3e] mt-0.5">{s.label}</div>
                     </div>
                   ))}
@@ -148,7 +148,7 @@ export default function Home() {
                 <Card key={s.step} className="h-full border-[#2f5d3a]/15 hover:shadow-lg hover:border-[#2f5d3a]/30 transition-shadow">
                   <CardContent className="p-5 sm:p-7">
                     <div className="flex items-baseline gap-3 mb-3">
-                      <span className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl font-light text-[#a4471f]">{s.step}</span>
+                      <span className="text-3xl sm:text-4xl font-light text-[#a4471f] tabular-nums lining-nums">{s.step}</span>
                       <h3 className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold text-[#2f5d3a]">{s.title}</h3>
                     </div>
                     <p className="text-sm sm:text-base text-[#3a2e1f]/70 leading-relaxed">{s.desc}</p>
@@ -180,11 +180,11 @@ export default function Home() {
                       <Award className="h-5 w-5 text-white" />
                     </div>
                     <div>
-                      <div className="font-[family-name:var(--font-serif-display)] text-2xl font-semibold text-[#2f5d3a]">40+</div>
-                      <div className="text-xs text-[#6b5a3e]">Years of Service</div>
+                      <div className="text-lg font-semibold text-[#2f5d3a] leading-tight">Vaidyaratnam</div>
+                      <div className="text-xs text-[#6b5a3e]">Authorised Dealer</div>
                     </div>
                   </div>
-                  <p className="text-xs text-[#3a2e1f]/70 mt-1">Healing at the educational and cultural capital of Central Travancore.</p>
+                  <p className="text-xs text-[#3a2e1f]/70 mt-1">Genuine classical and patent Ayurvedic medicines.</p>
                 </div>
               </div>
 
@@ -214,15 +214,15 @@ export default function Home() {
                         <Clock className="h-4 w-4" /> Working Hours
                       </h3>
                       <ul className="space-y-2 text-sm">
-                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75">
+                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75 tabular-nums lining-nums">
                           <span>{CONTACT.hoursWeekdayLabel}</span>
                           <span className="text-[#3a2e1f]/90 font-medium text-right">{CONTACT.hoursWeekday}</span>
                         </li>
-                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75">
+                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75 tabular-nums lining-nums">
                           <span>{CONTACT.hoursSaturdayLabel}</span>
                           <span className="text-[#3a2e1f]/90 font-medium text-right">{CONTACT.hoursSaturday}</span>
                         </li>
-                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75">
+                        <li className="flex justify-between gap-3 text-[#3a2e1f]/75 tabular-nums lining-nums">
                           <span>{CONTACT.hoursSundayLabel}</span>
                           <span className="text-[#3a2e1f]/90 font-medium text-right">{CONTACT.hoursSunday}</span>
                         </li>
@@ -236,7 +236,7 @@ export default function Home() {
                         <Phone className="h-4 w-4" /> Emergency Case
                       </h3>
                       <p className="text-sm text-white/85 mb-3">In an emergency condition, time is precious. Please feel free to contact us at</p>
-                      <a href={`tel:${CONTACT.emergency}`} className="font-[family-name:var(--font-serif-display)] text-xl sm:text-2xl font-semibold hover:text-[#f4d27a] transition-colors tabular-nums">
+                      <a href={`tel:${CONTACT.emergency}`} className="text-xl sm:text-2xl font-semibold hover:text-[#f4d27a] transition-colors tabular-nums lining-nums">
                         {CONTACT.phone2Display}
                       </a>
                     </CardContent>
@@ -284,7 +284,7 @@ export default function Home() {
                         <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-[#d4a93a] text-[#1f1810] flex items-center justify-center">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-light text-white/30">0{i + 1}</span>
+                        <span className="text-2xl sm:text-3xl font-light text-white/30 tabular-nums lining-nums">0{i + 1}</span>
                       </div>
                       <h3 className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold mb-2">{w.title}</h3>
                       <p className="text-white/70 text-sm leading-relaxed">{w.desc}</p>
@@ -536,10 +536,10 @@ export default function Home() {
                       </Badge>
                     </div>
                     <CardContent className="p-5">
-                      <div className="flex items-center gap-2 text-xs text-[#6b5a3e] mb-2">
+                      <div className="flex items-center gap-2 text-xs text-[#6b5a3e] mb-2 tabular-nums lining-nums">
                         <Calendar className="h-3.5 w-3.5" /> {n.date}
                       </div>
-                      <h3 className="font-[family-name:var(--font-serif-display)] text-lg font-semibold text-[#1f1810] leading-snug">{n.title}</h3>
+                      <h3 className="font-[family-name:var(--font-serif-display)] text-lg font-semibold text-[#1f1810] leading-snug tabular-nums lining-nums">{n.title}</h3>
                       <p className="mt-2 sm:mt-3 text-sm text-[#3a2e1f]/70 leading-relaxed line-clamp-4">{n.excerpt}</p>
                       <a href="#news" className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#2f5d3a] hover:gap-2.5 transition-all">
                         Read more <ArrowRight className="h-4 w-4" />
@@ -576,8 +576,8 @@ export default function Home() {
                     </div>
                     <div>
                       <div className="text-xs uppercase tracking-wider text-[#6b5a3e]">Phone</div>
-                      <div className="font-medium text-[#1f1810] tabular-nums">{CONTACT.phone1Display}</div>
-                      <div className="text-sm text-[#3a2e1f]/70 tabular-nums">{CONTACT.phone2Display}</div>
+                      <div className="font-medium text-[#1f1810] tabular-nums lining-nums">{CONTACT.phone1Display}</div>
+                      <div className="text-sm text-[#3a2e1f]/70 tabular-nums lining-nums">{CONTACT.phone2Display}</div>
                     </div>
                   </a>
                   <a href={`mailto:${CONTACT.email}`} className="flex items-start gap-3 sm:gap-4 p-4 rounded-xl sm:rounded-2xl bg-[#fbf8ef] border border-[#2f5d3a]/10 hover:border-[#2f5d3a]/30 transition-colors">
@@ -597,7 +597,7 @@ export default function Home() {
                     <div>
                       <div className="text-xs uppercase tracking-wider text-[#6b5a3e]">Address</div>
                       <div className="font-medium text-[#1f1810]">{CONTACT.address}</div>
-                      <div className="text-sm text-[#3a2e1f]/70">{CONTACT.hoursWeekdayLabel} {CONTACT.hoursWeekday}, {CONTACT.hoursSundayLabel} {CONTACT.hoursSunday}</div>
+                      <div className="text-sm text-[#3a2e1f]/70 tabular-nums lining-nums">{CONTACT.hoursWeekdayLabel} {CONTACT.hoursWeekday}, {CONTACT.hoursSundayLabel} {CONTACT.hoursSunday}</div>
                     </div>
                   </div>
                 </div>
@@ -678,14 +678,14 @@ export default function Home() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="h-4 w-4 mt-0.5 text-[#d4a93a] shrink-0" />
-                  <div className="tabular-nums">
+                  <div className="tabular-nums lining-nums">
                     <a href={`tel:${CONTACT.phone1}`} className="block hover:text-[#d4a93a]">{CONTACT.phone1}</a>
                     <a href={`tel:${CONTACT.phone2}`} className="block hover:text-[#d4a93a]">{CONTACT.phone2}</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="h-4 w-4 mt-0.5 text-[#d4a93a] shrink-0" />
-                  <div>
+                  <div className="tabular-nums lining-nums">
                     Mon to Sat: 09:30 AM to 05:30 PM<br />
                     Sun: 09:30 AM to 01:00 PM
                   </div>

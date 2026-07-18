@@ -69,7 +69,7 @@ export function Header({ scrolled }: { scrolled: boolean }) {
               aria-label={`Call us at ${CONTACT.phone1Display}`}
             >
               <Phone className="h-4 w-4" />
-              <span className="tabular-nums">{CONTACT.phone1Display}</span>
+              <span className="tabular-nums lining-nums">{CONTACT.phone1Display}</span>
             </a>
 
             <Button

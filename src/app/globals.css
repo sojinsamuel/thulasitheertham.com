@@ -138,15 +138,20 @@
     max-width: 100%;
     height: auto;
   }
-  /* Use tabular figures by default for any numeric content (phone numbers, stats, etc.)
-     This prevents the digit "1" from looking like capital "I" due to proportional spacing. */
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1;
-  }
+  /* Numeric displays use the `.lining-nums` utility (defined in @layer utilities below)
+     alongside Tailwind's built-in `tabular-nums` utility.
+     This forces lining figures (normal-height digits) in serif fonts like Cormorant Garamond,
+     where old-style figures make "1" look like capital "I". */
 }
 
 @layer utilities {
+  /* Lining figures (normal-height digits) for serif fonts.
+     Use alongside Tailwind's `tabular-nums` utility: className="tabular-nums lining-nums"
+     This includes tabular-nums too so both properties apply together. */
+  .lining-nums {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
   .text-balance {
     text-wrap: balance;
   }

@@ -27,7 +27,7 @@ export function HeroSideCard() {
           </span>
           <span className="text-xs font-medium uppercase tracking-wider">Open now</span>
         </div>
-        <span className="text-[11px] sm:text-xs text-white/80 tabular-nums">Mon to Sat 9:30 AM to 5:30 PM</span>
+        <span className="text-[11px] sm:text-xs text-white/80 tabular-nums lining-nums">Mon to Sat 9:30 AM to 5:30 PM</span>
       </div>
 
       <div className="p-5 sm:p-7">
@@ -111,7 +111,7 @@ export function HeroSideCard() {
             </div>
             <div>
               <div className="text-xs text-[#6b5a3e]">{HERO_SIDE_CARD.phoneLabel}</div>
-              <div className="text-sm font-semibold text-[#2f5d3a] tabular-nums">{CONTACT.phone1Display}</div>
+              <div className="text-sm font-semibold text-[#2f5d3a] tabular-nums lining-nums">{CONTACT.phone1Display}</div>
             </div>
           </div>
           <ArrowRight className="h-4 w-4 text-[#2f5d3a] opacity-50 group-hover:translate-x-0.5 transition-transform" />

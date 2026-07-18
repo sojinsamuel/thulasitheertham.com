@@ -63,7 +63,7 @@ export function Gallery() {
               alt={GALLERY[lightbox].alt}
               className="max-w-full max-h-[75vh] object-contain rounded-lg"
             />
-            <figcaption className="text-white text-sm mt-4 text-center">
+            <figcaption className="text-white text-sm mt-4 text-center tabular-nums lining-nums">
               {GALLERY[lightbox].label} ({lightbox + 1} of {GALLERY.length})
             </figcaption>
           </figure>
