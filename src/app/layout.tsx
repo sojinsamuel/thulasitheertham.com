@@ -1,37 +1,44 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-serif-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
+  title: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Authentic Kerala Ayurveda",
+  description:
+    "Thulasi Theertham Ayurveda Hospital & Yoga Center in Pandalam, Kerala — authentic Panchakarma, Shirodhara, neuromuscular therapy, prenatal care, diabetes reversal, yoga & meditation. Healing rooted in 5,000 years of Ayurvedic wisdom.",
+  keywords: [
+    "Ayurveda",
+    "Kerala Ayurveda",
+    "Panchakarma",
+    "Shirodhara",
+    "Yoga Center",
+    "Pandalam",
+    "Thulasi Theertham",
+    "Ayurvedic Hospital",
+    "Neuromuscular Therapy",
+    "Diabetes Reversal",
+  ],
+  authors: [{ name: "Thulasi Theertham Ayurveda" }],
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
+    description:
+      "Authentic Kerala Ayurveda in Pandalam — Panchakarma, Shirodhara, yoga & holistic healing.",
+    siteName: "Thulasi Theertham Ayurveda",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
   },
 };
 
@@ -43,7 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${cormorant.variable} ${inter.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />
