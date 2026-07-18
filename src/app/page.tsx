@@ -110,7 +110,7 @@ export default function Home() {
                 <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {STATS.map((s) => (
                     <div key={s.label} className="rounded-xl bg-[#fbf8ef]/70 backdrop-blur border border-[#2f5d3a]/10 px-3 py-2 sm:px-4 sm:py-3">
-                      <div className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-semibold text-[#2f5d3a]">{s.value}</div>
+                      <div className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-semibold text-[#2f5d3a] tabular-nums">{s.value}</div>
                       <div className="text-[10px] sm:text-xs text-[#6b5a3e] mt-0.5">{s.label}</div>
                     </div>
                   ))}
@@ -236,7 +236,7 @@ export default function Home() {
                         <Phone className="h-4 w-4" /> Emergency Case
                       </h3>
                       <p className="text-sm text-white/85 mb-3">In an emergency condition, time is precious. Please feel free to contact us at</p>
-                      <a href={`tel:${CONTACT.emergency}`} className="font-[family-name:var(--font-serif-display)] text-xl sm:text-2xl font-semibold hover:text-[#f4d27a] transition-colors">
+                      <a href={`tel:${CONTACT.emergency}`} className="font-[family-name:var(--font-serif-display)] text-xl sm:text-2xl font-semibold hover:text-[#f4d27a] transition-colors tabular-nums">
                         {CONTACT.phone2Display}
                       </a>
                     </CardContent>
@@ -373,7 +373,7 @@ export default function Home() {
                 Senior vaidyas who actually read your pulse
               </h2>
               <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70 leading-relaxed">
-                Our physicians carry 12 to 40 years of bedside practice and treat every patient as a whole person, not a diagnosis. Complex cases are reviewed by the team, not just by a single doctor.
+                Our physicians carry years of bedside practice and treat every patient as a whole person, not a diagnosis. Complex cases are reviewed by the team, not just by a single doctor.
               </p>
             </div>
 
@@ -426,7 +426,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* TESTIMONIALS */}
+        {/* TESTIMONIALS - with patient photos */}
         <section id="testimonials" className="py-16 sm:py-24 lg:py-32 bg-[#2f5d3a] text-white relative overflow-hidden" aria-label="Patient testimonials">
           <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[#d4a93a]/15 blur-3xl" />
           <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#a4471f]/15 blur-3xl" />
@@ -438,28 +438,53 @@ export default function Home() {
                   <Quote className="h-3 w-3 mr-1.5" /> Patient Stories
                 </Badge>
               </div>
-              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
-                Healing that travels across the world
+              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance leading-tight">
+                In their own words
               </h2>
-              <div className="mt-5 sm:mt-6 flex items-center gap-3">
-                <div className="flex">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-[#d4a93a] text-[#d4a93a]" />
-                  ))}
-                </div>
-                <span className="text-white/80 text-sm">Five star rating from patients across India and abroad</span>
-              </div>
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed">
+                Real patients, real outcomes. These are unedited accounts from people who came to Thulasi Theertham with chronic conditions and left with measurable relief.
+              </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
               {TESTIMONIALS.map((t) => (
-                <Card key={t.name} className="h-full bg-white/5 backdrop-blur border-white/15">
-                  <CardContent className="p-6 sm:p-7 flex flex-col h-full">
-                    <Quote className="h-8 w-8 sm:h-9 sm:w-9 text-[#d4a93a] mb-3 sm:mb-4" />
-                    <p className="text-white/90 leading-relaxed flex-1 text-sm sm:text-base">{t.quote}</p>
-                    <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-white/15">
-                      <div className="font-[family-name:var(--font-serif-display)] text-lg font-semibold">{t.name}</div>
-                      <div className="text-sm text-white/70">{t.location}</div>
+                <Card key={t.name} className="h-full bg-white/5 backdrop-blur border-white/15 overflow-hidden">
+                  <CardContent className="p-0">
+                    {/* Top: photo + name + rating */}
+                    <div className="flex items-center gap-4 p-5 sm:p-6 border-b border-white/10">
+                      {t.photo ? (
+                        <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full overflow-hidden ring-2 ring-[#d4a93a]/40 shrink-0">
+                          <img
+                            src={t.photo}
+                            alt={`Photo of ${t.name}`}
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      ) : (
+                        <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-gradient-to-br from-[#d4a93a] to-[#a4471f] flex items-center justify-center ring-2 ring-[#d4a93a]/40 shrink-0">
+                          <span className="font-[family-name:var(--font-serif-display)] text-xl sm:text-2xl font-semibold text-white">
+                            {t.name.replace(/^(Mrs|Mr|Ms|Dr)\.?\s*/, "").charAt(0)}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold">{t.name}</div>
+                        <div className="text-sm text-white/70">{t.role}, {t.location}</div>
+                        <div className="flex mt-1.5">
+                          {[...Array(t.rating)].map((_, i) => (
+                            <Star key={i} className="h-3.5 w-3.5 fill-[#d4a93a] text-[#d4a93a]" />
+                          ))}
+                        </div>
+                      </div>
+                      <Quote className="h-7 w-7 sm:h-8 sm:w-8 text-[#d4a93a]/40 shrink-0" />
+                    </div>
+                    {/* Quote */}
+                    <div className="p-5 sm:p-6">
+                      <p className="text-white/90 leading-relaxed text-sm sm:text-base italic">
+                        &ldquo;{t.quote}&rdquo;
+                      </p>
                     </div>
                   </CardContent>
                 </Card>
@@ -538,10 +563,10 @@ export default function Home() {
                   </Badge>
                 </div>
                 <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance leading-tight">
-                  Begin your healing, today
+                  We are here, whichever way you reach us
                 </h2>
                 <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70 leading-relaxed">
-                  Share a few details and our front desk will reach out within one working day to schedule your consultation. For emergencies, please call our hotline directly. Your first conversation with us is always with a physician, never a salesperson.
+                  Call, email, message on WhatsApp, or fill the form. Our front desk responds within one working day. For emergencies, please call our hotline directly. Your first conversation with us is always with a physician, never a salesperson.
                 </p>
 
                 <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
@@ -551,8 +576,8 @@ export default function Home() {
                     </div>
                     <div>
                       <div className="text-xs uppercase tracking-wider text-[#6b5a3e]">Phone</div>
-                      <div className="font-medium text-[#1f1810]">{CONTACT.phone1Display}</div>
-                      <div className="text-sm text-[#3a2e1f]/70">{CONTACT.phone2Display}</div>
+                      <div className="font-medium text-[#1f1810] tabular-nums">{CONTACT.phone1Display}</div>
+                      <div className="text-sm text-[#3a2e1f]/70 tabular-nums">{CONTACT.phone2Display}</div>
                     </div>
                   </a>
                   <a href={`mailto:${CONTACT.email}`} className="flex items-start gap-3 sm:gap-4 p-4 rounded-xl sm:rounded-2xl bg-[#fbf8ef] border border-[#2f5d3a]/10 hover:border-[#2f5d3a]/30 transition-colors">
@@ -653,7 +678,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="h-4 w-4 mt-0.5 text-[#d4a93a] shrink-0" />
-                  <div>
+                  <div className="tabular-nums">
                     <a href={`tel:${CONTACT.phone1}`} className="block hover:text-[#d4a93a]">{CONTACT.phone1}</a>
                     <a href={`tel:${CONTACT.phone2}`} className="block hover:text-[#d4a93a]">{CONTACT.phone2}</a>
                   </div>

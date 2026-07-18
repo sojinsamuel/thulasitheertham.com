@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Thulasi Theertham Ayurveda",
   },
   description:
-    "Authentic Kerala Ayurveda hospital in Pandalam offering Panchakarma therapy, Shirodhara, neuromuscular therapy, Garbhini Paricharya prenatal care, diabetes reverse program, varicose vein treatment, yoga and meditation. Consult Dr. P. N. Jayasingh and our team of senior vaidyas with 40+ years of experience.",
+    "Authentic Kerala Ayurveda hospital in Pandalam offering Panchakarma therapy, Shirodhara, neuromuscular therapy, Garbhini Paricharya prenatal care, diabetes reverse program, varicose vein treatment, yoga and meditation. Consult Dr. P. N. Jayasingh and our team of senior vaidyas. Authorised Vaidyaratnam dealership, separate male and female treatment rooms, fully equipped Panchakarma theatre.",
   keywords: [
     "Ayurveda hospital Kerala",
     "Panchakarma therapy Pandalam",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
     title: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Pandalam, Kerala",
     description:
-      "Authentic Kerala Ayurveda in Pandalam. Panchakarma, Shirodhara, neuromuscular therapy, Garbhini Paricharya, diabetes reverse, varicose vein treatment, yoga and meditation under senior vaidyas with 40+ years of practice.",
+      "Authentic Kerala Ayurveda in Pandalam. Panchakarma, Shirodhara, neuromuscular therapy, Garbhini Paricharya, diabetes reverse, varicose vein treatment, yoga and meditation under senior vaidyas. Authorised Vaidyaratnam dealership, separate male and female treatment rooms.",
     images: [
       {
         url: "/images/uploads/about/banner.jpg",

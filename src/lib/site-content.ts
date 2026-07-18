@@ -41,35 +41,35 @@ export const TREATMENT_MENU = [
 ];
 
 export const HERO = {
-  eyebrow: "Authentic Kerala Ayurveda since 1985",
+  eyebrow: "Authentic Kerala Ayurveda in Pandalam",
   titleLine1: "Heal the root,",
   titleLine2: "not the symptom.",
   subtitle:
-    "For forty years, patients from across India and abroad have travelled to our hospital in Pandalam for one reason: treatment that actually works. Classical Panchakarma, Shirodhara, marma therapy and yoga, prescribed by senior vaidyas and delivered in a serene, fully equipped facility.",
+    "At Thulasi Theertham, we practise classical Kerala Ayurveda the way it was meant to be: physician-led, medicine-grade, and built around you. Panchakarma, Shirodhara, neuromuscular therapy, prenatal care and yoga, delivered in a fully equipped hospital at Pandalam, the educational and cultural capital of Central Travancore.",
   primaryCta: { label: "Book a Consultation", href: "#contact" },
   secondaryCta: { label: "Explore Treatments", href: "#treatments" },
-  trustLine: "No packaging. No shortcuts. Just Ayurveda, the way it was meant to be practised.",
+  trustLine: "Authentic Ayurvedic medicines from Vaidyaratnam Oushadhasala. Separate male and female treatment rooms. No shortcuts.",
 };
 
 export const HERO_SIDE_CARD = {
   title: "Talk to a vaidya today",
-  subtitle: "A 15 minute call to understand your concern and the right next step. No obligation, no pressure.",
+  subtitle: "A short call to understand your concern and the right next step. Your first conversation is with a physician, not a salesperson.",
   bullets: [
-    "Same-day appointments available",
-    "Senior physician consult, not a sales call",
-    "Insurance-friendly documentation on request",
+    "OPD open Monday to Saturday, 9:30 AM to 5:30 PM",
+    "Senior vaidya consult, not a sales call",
+    "Separate male and female treatment rooms",
   ],
   phoneLabel: "Call directly",
   formLabel: "Or request a callback",
   submitLabel: "Request Callback",
-  trustBadge: "Trusted by 25,000+ patients across 12 countries",
+  trustBadge: "Authorised Vaidyaratnam dealership. Genuine classical and patent medicines.",
 };
 
 export const STATS = [
-  { value: "40+", label: "Years of Practice" },
-  { value: "25k+", label: "Patients Healed" },
   { value: "8", label: "Signature Therapies" },
-  { value: "12", label: "Countries Reached" },
+  { value: "4", label: "Senior Vaidyas" },
+  { value: "6", label: "Days a Week Open" },
+  { value: "1:1", label: "Physician-led Care" },
 ];
 
 export const STEPS = [
@@ -98,28 +98,28 @@ export const ABOUT_PARAGRAPHS = [
 
 export const WHY_CHOOSE = [
   {
-    title: "40 years of unbroken tradition",
-    desc: "We were practising classical Kerala Ayurveda long before it became a wellness buzzword. The same family of vaidyas, the same protocols, the same standard of care, since 1985.",
+    title: "Touch of tradition, backed by modern research",
+    desc: "We have a pioneering role in re-establishing ancient Ayurvedic knowledge with modern research. Classical protocols, genuine scholarship, and a physician who actually reads your pulse before prescribing.",
   },
   {
     title: "Honest pricing, no spa frills",
-    desc: "You pay for the physician, the medicine and the therapy. Not for candles, gift bags or inflated wellness packages. Ayurveda should never be out of reach of the person who needs it most.",
+    desc: "We give the best in class patient care at an affordable price, so that Ayurveda will never be out of reach of the needy. You pay for the physician, the medicine and the therapy. Not for candles, gift bags or inflated wellness packages.",
   },
   {
     title: "Treatment designed for you, not for the menu",
-    desc: "Every protocol is prescribed by a senior vaidya after the classical ashtasthana pariksha, the eight-fold examination. No two patients with the same diagnosis leave with the same plan.",
+    desc: "Special treatment under the supervision of expert Ayurvedic doctors with years of experience. Your protocol is built around your prakriti (constitution) and vikriti (current imbalance), not picked off a spa menu.",
   },
   {
     title: "Genuine Vaidyaratnam medicines",
-    desc: "Authorised dealership with Vaidyaratnam Ashtavaidyan Thaikkattu Mooss (Vaidyaratnam Oushadhasala Pvt. Ltd.). The same classical formulations that have been trusted by Ayurvedic physicians for over a century.",
+    desc: "Authorised dealership with Vaidyaratnam Ashtavaidyan Thaikkattu Mooss (Vaidyaratnam Oushadhasala Pvt. Ltd.). Best quality classical and patent medicines, the same formulations trusted by Ayurvedic physicians across India.",
   },
   {
     title: "A real Panchakarma theatre, not a massage room",
-    desc: "Purpose-built treatment floor with massage tables, steam chambers, Shirodhara vessels and vasthi equipment, sterilised between every patient. Hygiene is non-negotiable here.",
+    desc: "Fully equipped Panchakarma theatre with massage table, steam bath chamber, Shirodhara vessel, Vasthi yanthram and other classical equipment. Purpose-built for classical Ayurveda, not repurposed from a spa.",
   },
   {
     title: "Separate male and female treatment wings",
-    desc: "Spacious, private and dignified treatment rooms for men and women, attended by trained same-gender therapists. Your comfort during therapy is part of the medicine.",
+    desc: "Well-equipped and spacious separate male and female treatment rooms in a serene, hygienic environment. Your comfort and dignity during therapy is part of the medicine.",
   },
 ];
 
@@ -226,13 +226,19 @@ export const TESTIMONIALS = [
     quote:
       "I underwent panchakarma at Thulasitheertham in September 2023 for my cervical spondylitis. The treatment was great and my spondylitis is completely cured and I can feel more rejuvenated. The doctor was great and the staff was skilled and professional. Thanks to the doctor and his team for their quality of service.",
     name: "Mr. Sunil",
-    location: "USA, Software Engineer",
+    location: "USA",
+    role: "Software Engineer",
+    photo: "/images/uploads/testimonial/testimonial.jpg",
+    rating: 5,
   },
   {
     quote:
       "This place is run with thorough professionalism. The doctors and staff are caring, thoughtful and so very patient. I underwent a 60 day Panchkarma treatment for Fibromyalgia and slip disc and I was guided clearly and realistically from the beginning to the end on what to expect and how much relief I'd get. And I'm satisfied enough to give the place 5 star rating.",
     name: "Mrs. Debara",
-    location: "Hyderabad, General Manager",
+    location: "Hyderabad",
+    role: "General Manager",
+    photo: null,
+    rating: 5,
   },
 ];
 
