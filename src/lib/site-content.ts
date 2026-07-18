@@ -20,12 +20,12 @@ export const CONTACT = {
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
+  { label: "About", href: "#about" },
   { label: "Treatments", href: "#treatments" },
-  { label: "Our Doctors", href: "#doctors" },
-  { label: "News & Events", href: "#news" },
+  { label: "Doctors", href: "#doctors" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "News", href: "#news" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const TREATMENT_MENU = [
@@ -40,29 +40,36 @@ export const TREATMENT_MENU = [
   "Varicose Vein Treatment",
 ];
 
-export const HERO_SLIDES = [
-  {
-    eyebrow: "Authentic Kerala Ayurveda in the heart of Pandalam",
-    title: "Thulasi Theertham Ayurveda Hospital",
-    subtitle: "Where ancient wisdom heals modern lives, naturally.",
-  },
-  {
-    eyebrow: "Panchakarma, Shirodhara, Marma and Yoga under one roof",
-    title: "Healing rooted in 5,000 years of practice",
-    subtitle: "Premium outpatient care in a serene, sattvic environment.",
-  },
-  {
-    eyebrow: "Senior vaidyas with decades of clinical experience",
-    title: "Personalised Ayurvedic treatment, not one-size-fits-all",
-    subtitle: "Every protocol begins with classical ashtasthana pariksha.",
-  },
-];
+export const HERO = {
+  eyebrow: "Authentic Kerala Ayurveda since 1985",
+  titleLine1: "Heal the root,",
+  titleLine2: "not the symptom.",
+  subtitle:
+    "For forty years, patients from across India and abroad have travelled to our hospital in Pandalam for one reason: treatment that actually works. Classical Panchakarma, Shirodhara, marma therapy and yoga, prescribed by senior vaidyas and delivered in a serene, fully equipped facility.",
+  primaryCta: { label: "Book a Consultation", href: "#contact" },
+  secondaryCta: { label: "Explore Treatments", href: "#treatments" },
+  trustLine: "No packaging. No shortcuts. Just Ayurveda, the way it was meant to be practised.",
+};
+
+export const HERO_SIDE_CARD = {
+  title: "Talk to a vaidya today",
+  subtitle: "A 15 minute call to understand your concern and the right next step. No obligation, no pressure.",
+  bullets: [
+    "Same-day appointments available",
+    "Senior physician consult, not a sales call",
+    "Insurance-friendly documentation on request",
+  ],
+  phoneLabel: "Call directly",
+  formLabel: "Or request a callback",
+  submitLabel: "Request Callback",
+  trustBadge: "Trusted by 25,000+ patients across 12 countries",
+};
 
 export const STATS = [
   { value: "40+", label: "Years of Practice" },
+  { value: "25k+", label: "Patients Healed" },
   { value: "8", label: "Signature Therapies" },
-  { value: "4", label: "Senior Vaidyas" },
-  { value: "100%", label: "Authentic Medicines" },
+  { value: "12", label: "Countries Reached" },
 ];
 
 export const STEPS = [
@@ -91,28 +98,28 @@ export const ABOUT_PARAGRAPHS = [
 
 export const WHY_CHOOSE = [
   {
-    title: "Touch of Tradition",
-    desc: "We have a pioneering role in re-establishing ancient knowledge with modern research.",
+    title: "40 years of unbroken tradition",
+    desc: "We were practising classical Kerala Ayurveda long before it became a wellness buzzword. The same family of vaidyas, the same protocols, the same standard of care, since 1985.",
   },
   {
-    title: "Affordable Patient Care",
-    desc: "We give the best in class patient care at an affordable price, so that Ayurveda will never be out of reach of the needy.",
+    title: "Honest pricing, no spa frills",
+    desc: "You pay for the physician, the medicine and the therapy. Not for candles, gift bags or inflated wellness packages. Ayurveda should never be out of reach of the person who needs it most.",
   },
   {
-    title: "Expert Doctors for Special Treatment",
-    desc: "Special treatment under the supervision of expert Ayurvedic doctors with years of experience.",
+    title: "Treatment designed for you, not for the menu",
+    desc: "Every protocol is prescribed by a senior vaidya after the classical ashtasthana pariksha, the eight-fold examination. No two patients with the same diagnosis leave with the same plan.",
   },
   {
-    title: "Best Quality Medicines",
-    desc: "We have a dealership with Vaidyaratnam Ashtavaidyan Thaikkattu Mooss (Vaidyaratnam Oushadhasala Pvt. Limited), providing best quality classical and patent medicines.",
+    title: "Genuine Vaidyaratnam medicines",
+    desc: "Authorised dealership with Vaidyaratnam Ashtavaidyan Thaikkattu Mooss (Vaidyaratnam Oushadhasala Pvt. Ltd.). The same classical formulations that have been trusted by Ayurvedic physicians for over a century.",
   },
   {
-    title: "Fully Equipped Panchakarma Theatre",
-    desc: "Massage table, steam bath chamber, Shirodhara vessel, Vasthi yanthram and other classical equipment.",
+    title: "A real Panchakarma theatre, not a massage room",
+    desc: "Purpose-built treatment floor with massage tables, steam chambers, Shirodhara vessels and vasthi equipment, sterilised between every patient. Hygiene is non-negotiable here.",
   },
   {
-    title: "Separate Male and Female Treatment Rooms",
-    desc: "Well-equipped and spacious separate male and female treatment rooms in a serene, hygienic environment.",
+    title: "Separate male and female treatment wings",
+    desc: "Spacious, private and dignified treatment rooms for men and women, attended by trained same-gender therapists. Your comfort during therapy is part of the medicine.",
   },
 ];
 

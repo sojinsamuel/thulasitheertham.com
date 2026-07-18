@@ -30,12 +30,13 @@ import { Badge } from "@/components/ui/badge";
 import { StickyHeader } from "@/components/site/StickyHeader";
 import { Gallery } from "@/components/site/Gallery";
 import { AppointmentForm } from "@/components/site/AppointmentForm";
+import { HeroSideCard } from "@/components/site/HeroSideCard";
 
 import {
   CONTACT,
   NAV_LINKS,
   TREATMENT_MENU,
-  HERO_SLIDES,
+  HERO,
   STATS,
   STEPS,
   ABOUT_PARAGRAPHS,
@@ -57,7 +58,7 @@ export default function Home() {
       <StickyHeader />
 
       <main className="flex-1">
-        {/* HERO - server-rendered, no animation, instant LCP */}
+        {/* HERO - 2-column on desktop, single column on mobile */}
         <section id="home" className="relative overflow-hidden" aria-label="Welcome to Thulasi Theertham Ayurveda Hospital">
           <div className="absolute inset-0 -z-10">
             <img
@@ -72,41 +73,53 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#fbf8ef] via-transparent to-transparent" />
           </div>
 
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20 md:py-28 lg:py-36">
-            <div className="max-w-3xl">
-              <div className="mb-4 sm:mb-5">
-                <Badge variant="outline" className="bg-[#fbf8ef]/70 backdrop-blur border-[#2f5d3a]/30 text-[#2f5d3a]">
-                  <Leaf className="h-3 w-3 mr-1.5" /> Authentic Kerala Ayurveda in Pandalam
-                </Badge>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:py-28">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* LEFT: Marketing copy + CTAs + stats */}
+              <div className="lg:col-span-7 max-w-2xl">
+                <div className="mb-4 sm:mb-5">
+                  <Badge variant="outline" className="bg-[#fbf8ef]/70 backdrop-blur border-[#2f5d3a]/30 text-[#2f5d3a]">
+                    <Leaf className="h-3 w-3 mr-1.5" /> {HERO.eyebrow}
+                  </Badge>
+                </div>
+
+                <h1 className="font-[family-name:var(--font-serif-display)] text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.05] text-[#1f1810] text-balance">
+                  {HERO.titleLine1}{" "}
+                  <span className="text-[#2f5d3a]">{HERO.titleLine2}</span>
+                </h1>
+
+                <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#3a2e1f]/80 text-pretty leading-relaxed">
+                  {HERO.subtitle}
+                </p>
+
+                <p className="mt-4 text-sm sm:text-base text-[#a4471f] font-medium italic">
+                  {HERO.trustLine}
+                </p>
+
+                <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                  <Button asChild size="lg" className="bg-[#2f5d3a] hover:bg-[#244a2e] text-white shadow-lg hover:shadow-xl text-base h-11 sm:h-12 px-6 sm:px-7">
+                    <a href={HERO.primaryCta.href}>
+                      {HERO.primaryCta.label} <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="text-base h-11 sm:h-12 px-6 sm:px-7 bg-[#fbf8ef]/70 backdrop-blur border-[#2f5d3a]/30 text-[#2f5d3a] hover:bg-[#2f5d3a]/5">
+                    <a href={HERO.secondaryCta.href}>{HERO.secondaryCta.label}</a>
+                  </Button>
+                </div>
+
+                <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {STATS.map((s) => (
+                    <div key={s.label} className="rounded-xl bg-[#fbf8ef]/70 backdrop-blur border border-[#2f5d3a]/10 px-3 py-2 sm:px-4 sm:py-3">
+                      <div className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-semibold text-[#2f5d3a]">{s.value}</div>
+                      <div className="text-[10px] sm:text-xs text-[#6b5a3e] mt-0.5">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <h1 className="font-[family-name:var(--font-serif-display)] text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.05] text-[#1f1810] text-balance">
-                Thulasi Theertham <span className="text-[#2f5d3a]">Ayurveda</span> Hospital &amp; Yoga Center
-              </h1>
-
-              <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-[#3a2e1f]/80 text-pretty max-w-2xl">
-                <span className="block text-[#a4471f] font-medium mb-1">{HERO_SLIDES[0].eyebrow}</span>
-                {HERO_SLIDES[0].subtitle}
-              </p>
-
-              <div className="mt-6 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Button asChild size="lg" className="bg-[#2f5d3a] hover:bg-[#244a2e] text-white shadow-lg hover:shadow-xl text-base h-11 sm:h-12 px-6 sm:px-7">
-                  <a href="#contact">
-                    Book a Consultation <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="text-base h-11 sm:h-12 px-6 sm:px-7 bg-[#fbf8ef]/70 backdrop-blur border-[#2f5d3a]/30 text-[#2f5d3a] hover:bg-[#2f5d3a]/5">
-                  <a href="#treatments">Explore Treatments</a>
-                </Button>
-              </div>
-
-              <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl">
-                {STATS.map((s) => (
-                  <div key={s.label} className="rounded-xl sm:rounded-2xl bg-[#fbf8ef]/70 backdrop-blur border border-[#2f5d3a]/10 px-3 py-2 sm:px-4 sm:py-3">
-                    <div className="font-[family-name:var(--font-serif-display)] text-2xl sm:text-3xl font-semibold text-[#2f5d3a]">{s.value}</div>
-                    <div className="text-[10px] sm:text-xs text-[#6b5a3e] mt-0.5">{s.label}</div>
-                  </div>
-                ))}
+              {/* RIGHT: Conversion card (desktop and tablet only - mobile hides to keep hero lean) */}
+              <div className="lg:col-span-5 hidden lg:block">
+                <HeroSideCard />
               </div>
             </div>
           </div>
@@ -178,12 +191,15 @@ export default function Home() {
               <div>
                 <div className="mb-3 sm:mb-4">
                   <Badge variant="outline" className="border-[#2f5d3a]/30 text-[#2f5d3a]">
-                    <Sparkles className="h-3 w-3 mr-1.5" /> Welcome to
+                    <Sparkles className="h-3 w-3 mr-1.5" /> About Thulasi Theertham
                   </Badge>
                 </div>
-                <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance">
-                  Thulasi Theertham Ayurveda Hospital &amp; Yoga Center
+                <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance leading-tight">
+                  A hospital that heals, not merely treats
                 </h2>
+                <p className="mt-3 sm:mt-4 text-base sm:text-lg text-[#a4471f] font-medium">
+                  Welcome to Thulasi Theertham Ayurveda Hospital &amp; Yoga Center
+                </p>
 
                 {ABOUT_PARAGRAPHS.map((p, i) => (
                   <p key={i} className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/75 leading-relaxed">
@@ -250,9 +266,12 @@ export default function Home() {
                   <Heart className="h-3 w-3 mr-1.5" /> Why Thulasitheertham
                 </Badge>
               </div>
-              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
+              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance leading-tight">
                 Six reasons patients trust us with their healing
               </h2>
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed">
+                We have spent four decades quietly perfecting the art and discipline of classical Kerala Ayurveda. No spa frills, no shortcuts. Just senior vaidyas, genuine medicines, and protocols designed around you.
+              </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -286,11 +305,11 @@ export default function Home() {
                   <Activity className="h-3 w-3 mr-1.5" /> Our Treatments
                 </Badge>
               </div>
-              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance">
-                We make it simple to take with your best Thulasitheertham
+              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance leading-tight">
+                Classical therapies, individually prescribed
               </h2>
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70">
-                Every protocol begins with a detailed case taking and the classical ashtasthana pariksha, the eight-fold examination. Your treatment plan is then designed around your prakriti (constitution) and vikriti (current imbalance), reviewed daily and adjusted as you respond.
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70 leading-relaxed">
+                There is no off-the-shelf Ayurveda here. Every protocol begins with the classical ashtasthana pariksha, the eight-fold examination, and is then built around your prakriti (constitution) and vikriti (current imbalance). Reviewed daily. Adjusted as you respond. Not a packaged spa ritual.
               </p>
             </div>
 
@@ -350,11 +369,11 @@ export default function Home() {
                   <Users className="h-3 w-3 mr-1.5" /> Our Doctors
                 </Badge>
               </div>
-              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance">
-                Healing at Thulasitheertham is a multidimensional approach
+              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance leading-tight">
+                Senior vaidyas who actually read your pulse
               </h2>
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70">
-                Our trained professionals draw from a range of alternative healing practices with deep experience in classical Ayurveda. Every patient is reviewed by the team, not just by a single physician.
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70 leading-relaxed">
+                Our physicians carry 12 to 40 years of bedside practice and treat every patient as a whole person, not a diagnosis. Complex cases are reviewed by the team, not just by a single doctor.
               </p>
             </div>
 
@@ -518,11 +537,11 @@ export default function Home() {
                     <Mail className="h-3 w-3 mr-1.5" /> Get in touch
                   </Badge>
                 </div>
-                <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance">
-                  Contact us for help
+                <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1f1810] text-balance leading-tight">
+                  Begin your healing, today
                 </h2>
-                <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70">
-                  Share a few details and our front desk will reach out within one working day to schedule your consultation. In an emergency, please call our hotline directly.
+                <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[#3a2e1f]/70 leading-relaxed">
+                  Share a few details and our front desk will reach out within one working day to schedule your consultation. For emergencies, please call our hotline directly. Your first conversation with us is always with a physician, never a salesperson.
                 </p>
 
                 <div className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
