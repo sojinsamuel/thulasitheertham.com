@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { StructuredData } from "@/components/StructuredData";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-serif-display",
@@ -16,30 +17,87 @@ const inter = Inter({
   display: "swap",
 });
 
+const SITE_URL = "https://thulasitheerthamayurveda.com";
+
 export const metadata: Metadata = {
-  title: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Authentic Kerala Ayurveda",
-  description:
-    "Thulasi Theertham Ayurveda Hospital & Yoga Center in Pandalam, Kerala — authentic Panchakarma, Shirodhara, neuromuscular therapy, prenatal care, diabetes reversal, yoga & meditation. Healing rooted in 5,000 years of Ayurvedic wisdom.",
-  keywords: [
-    "Ayurveda",
-    "Kerala Ayurveda",
-    "Panchakarma",
-    "Shirodhara",
-    "Yoga Center",
-    "Pandalam",
-    "Thulasi Theertham",
-    "Ayurvedic Hospital",
-    "Neuromuscular Therapy",
-    "Diabetes Reversal",
-  ],
-  authors: [{ name: "Thulasi Theertham Ayurveda" }],
-  openGraph: {
-    title: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
-    description:
-      "Authentic Kerala Ayurveda in Pandalam — Panchakarma, Shirodhara, yoga & holistic healing.",
-    siteName: "Thulasi Theertham Ayurveda",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Pandalam, Kerala",
+    template: "%s | Thulasi Theertham Ayurveda",
   },
+  description:
+    "Authentic Kerala Ayurveda hospital in Pandalam offering Panchakarma therapy, Shirodhara, neuromuscular therapy, Garbhini Paricharya prenatal care, diabetes reverse program, varicose vein treatment, yoga and meditation. Consult Dr. P. N. Jayasingh and our team of senior vaidyas with 40+ years of experience.",
+  keywords: [
+    "Ayurveda hospital Kerala",
+    "Panchakarma therapy Pandalam",
+    "Shirodhara treatment Kerala",
+    "Ayurvedic hospital Pandalam",
+    "Thulasi Theertham Ayurveda",
+    "Kerala Ayurveda treatment",
+    "diabetes reverse program Ayurveda",
+    "varicose veins Ayurvedic treatment",
+    "Garbhini Paricharya prenatal care",
+    "neuromuscular therapy Kerala",
+    "Ayurvedic doctor Pandalam",
+    "yoga and meditation Kerala",
+    "Vaidyaratnam medicines",
+    "Ayurvedic OPD Central Travancore",
+    "best Ayurveda hospital Kerala",
+  ],
+  authors: [{ name: "Thulasi Theertham Ayurveda Hospital" }],
+  creator: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
+  publisher: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: "Thulasi Theertham Ayurveda Hospital & Yoga Center",
+    title: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Pandalam, Kerala",
+    description:
+      "Authentic Kerala Ayurveda in Pandalam. Panchakarma, Shirodhara, neuromuscular therapy, Garbhini Paricharya, diabetes reverse, varicose vein treatment, yoga and meditation under senior vaidyas with 40+ years of practice.",
+    images: [
+      {
+        url: "/images/uploads/about/banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ayurvedic herbs and traditional remedies at Thulasi Theertham Ayurveda Hospital",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thulasi Theertham Ayurveda Hospital & Yoga Center | Pandalam, Kerala",
+    description:
+      "Authentic Kerala Ayurveda in Pandalam. Panchakarma, Shirodhara, neuromuscular therapy, prenatal care, diabetes reversal and yoga.",
+    images: ["/images/uploads/about/banner.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: "/images/uploads/logo/ttlogo.png",
+    shortcut: "/images/uploads/logo/ttlogo.png",
+    apple: "/images/uploads/logo/ttlogo.png",
+  },
+  category: "Health",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2f5d3a",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -49,9 +107,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body
         className={`${cormorant.variable} ${inter.variable} antialiased bg-background text-foreground`}
       >
+        <StructuredData />
         {children}
         <Toaster />
       </body>

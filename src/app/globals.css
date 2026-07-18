@@ -46,67 +46,68 @@
 :root {
   --radius: 0.75rem;
 
-  /* Ayurveda-inspired palette: warm cream, sage, terracotta, deep maroon */
-  --background: oklch(0.985 0.012 90);          /* warm cream */
-  --foreground: oklch(0.22 0.04 35);            /* deep warm brown */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 35);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 35);
+  /* Ayurveda palette inspired by Kerala: cream, sage, terracotta, turmeric gold, warm brown */
+  --background: #fbf8ef;
+  --foreground: #1f1810;
 
-  --primary: oklch(0.36 0.09 145);              /* deep sage green */
-  --primary-foreground: oklch(0.98 0.012 90);
+  --card: #ffffff;
+  --card-foreground: #1f1810;
+  --popover: #ffffff;
+  --popover-foreground: #1f1810;
 
-  --secondary: oklch(0.55 0.13 38);             /* terracotta */
-  --secondary-foreground: oklch(0.98 0.012 90);
+  --primary: #2f5d3a;
+  --primary-foreground: #fbf8ef;
 
-  --muted: oklch(0.94 0.018 90);
-  --muted-foreground: oklch(0.45 0.04 50);
+  --secondary: #a4471f;
+  --secondary-foreground: #ffffff;
 
-  --accent: oklch(0.78 0.13 75);                /* golden turmeric */
-  --accent-foreground: oklch(0.22 0.04 35);
+  --muted: #f3edda;
+  --muted-foreground: #6b5a3e;
 
-  --destructive: oklch(0.55 0.18 25);
+  --accent: #d4a93a;
+  --accent-foreground: #1f1810;
 
-  --border: oklch(0.88 0.025 80);
-  --input: oklch(0.92 0.02 80);
-  --ring: oklch(0.55 0.13 38);
+  --destructive: #b91c1c;
 
-  --chart-1: oklch(0.36 0.09 145);
-  --chart-2: oklch(0.55 0.13 38);
-  --chart-3: oklch(0.78 0.13 75);
-  --chart-4: oklch(0.45 0.12 18);
-  --chart-5: oklch(0.65 0.1 145);
+  --border: #d9d2bf;
+  --input: #ebe4cf;
+  --ring: #2f5d3a;
 
-  --sidebar: oklch(0.985 0.012 90);
-  --sidebar-foreground: oklch(0.22 0.04 35);
-  --sidebar-primary: oklch(0.36 0.09 145);
-  --sidebar-primary-foreground: oklch(0.98 0.012 90);
-  --sidebar-accent: oklch(0.94 0.018 90);
-  --sidebar-accent-foreground: oklch(0.22 0.04 35);
-  --sidebar-border: oklch(0.88 0.025 80);
-  --sidebar-ring: oklch(0.55 0.13 38);
+  --chart-1: #2f5d3a;
+  --chart-2: #a4471f;
+  --chart-3: #d4a93a;
+  --chart-4: #6b5a3e;
+  --chart-5: #7a9a5b;
+
+  --sidebar: #fbf8ef;
+  --sidebar-foreground: #1f1810;
+  --sidebar-primary: #2f5d3a;
+  --sidebar-primary-foreground: #fbf8ef;
+  --sidebar-accent: #f3edda;
+  --sidebar-accent-foreground: #1f1810;
+  --sidebar-border: #d9d2bf;
+  --sidebar-ring: #2f5d3a;
 }
 
 .dark {
-  --background: oklch(0.16 0.02 35);
-  --foreground: oklch(0.95 0.012 90);
-  --card: oklch(0.22 0.03 35);
-  --card-foreground: oklch(0.95 0.012 90);
-  --popover: oklch(0.22 0.03 35);
-  --popover-foreground: oklch(0.95 0.012 90);
-  --primary: oklch(0.65 0.1 145);
-  --primary-foreground: oklch(0.16 0.02 35);
-  --secondary: oklch(0.55 0.13 38);
-  --secondary-foreground: oklch(0.98 0.012 90);
-  --muted: oklch(0.28 0.03 35);
-  --muted-foreground: oklch(0.72 0.03 80);
-  --accent: oklch(0.78 0.13 75);
-  --accent-foreground: oklch(0.22 0.04 35);
-  --destructive: oklch(0.65 0.18 25);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.55 0.13 38);
+  --background: #1a1f17;
+  --foreground: #f5efde;
+  --card: #242b20;
+  --card-foreground: #f5efde;
+  --popover: #242b20;
+  --popover-foreground: #f5efde;
+  --primary: #7a9a5b;
+  --primary-foreground: #1a1f17;
+  --secondary: #c2663a;
+  --secondary-foreground: #fbf8ef;
+  --muted: #2d3528;
+  --muted-foreground: #b8b09a;
+  --accent: #d4a93a;
+  --accent-foreground: #1a1f17;
+  --destructive: #dc2626;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #7a9a5b;
 }
 
 @layer base {
@@ -115,18 +116,30 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
   }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4, h5, .font-display {
-    font-family: var(--font-display);
+  h1, h2, h3, h4, h5, .font-display, [class*="font-[family-name"] {
+    font-family: var(--font-serif-display);
     letter-spacing: -0.01em;
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  body {
+    overflow-x: hidden;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-/* Custom utilities */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -135,33 +148,29 @@
     text-wrap: pretty;
   }
   .bg-paper {
-    background-color: oklch(0.985 0.012 90);
+    background-color: #fbf8ef;
     background-image:
-      radial-gradient(circle at 20% 20%, oklch(0.78 0.13 75 / 0.06) 0, transparent 50%),
-      radial-gradient(circle at 80% 80%, oklch(0.55 0.13 38 / 0.05) 0, transparent 50%);
+      radial-gradient(circle at 20% 20%, rgba(212, 169, 58, 0.06) 0, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(164, 71, 31, 0.05) 0, transparent 50%);
   }
   .bg-leaf-pattern {
     background-image:
-      linear-gradient(135deg, transparent 40%, oklch(0.36 0.09 145 / 0.04) 40%, oklch(0.36 0.09 145 / 0.04) 60%, transparent 60%);
+      linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.04) 60%, transparent 60%);
     background-size: 24px 24px;
   }
-  .shadow-warm {
-    box-shadow: 0 10px 40px -10px oklch(0.36 0.09 145 / 0.18);
+
+  /* line-clamp helper */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
-  .shadow-warm-lg {
-    box-shadow: 0 25px 60px -15px oklch(0.36 0.09 145 / 0.28);
-  }
-  .gradient-sage {
-    background: linear-gradient(135deg, oklch(0.36 0.09 145) 0%, oklch(0.45 0.11 150) 100%);
-  }
-  .gradient-terra {
-    background: linear-gradient(135deg, oklch(0.55 0.13 38) 0%, oklch(0.62 0.14 42) 100%);
-  }
-  .text-gradient-sage {
-    background: linear-gradient(135deg, oklch(0.36 0.09 145) 0%, oklch(0.55 0.13 38) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 
@@ -171,30 +180,42 @@
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: oklch(0.94 0.018 90);
+  background: #f3edda;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.55 0.13 38 / 0.5);
+  background: rgba(47, 93, 58, 0.5);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.55 0.13 38 / 0.7);
+  background: rgba(47, 93, 58, 0.7);
 }
 
-/* Marquee animation */
+/* Marquee animation for treatment strip */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 50s linear infinite;
 }
 
-/* Subtle float */
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
+
+/* Image rendering for crisp Ayurvedic photos */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
