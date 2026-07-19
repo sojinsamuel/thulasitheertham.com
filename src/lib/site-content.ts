@@ -55,7 +55,7 @@ export const HERO_SIDE_CARD = {
   title: "Talk to a vaidya today",
   subtitle: "A short call to understand your concern and the right next step. Your first conversation is with a physician, not a salesperson.",
   bullets: [
-    "OPD open Monday to Saturday, 9:30 AM to 5:30 PM",
+    "OPD Mon to Sat 9:30 AM to 5:30 PM, Sun 9:30 AM to 1:00 PM",
     "Senior vaidya consult, not a sales call",
     "Separate male and female treatment rooms",
   ],

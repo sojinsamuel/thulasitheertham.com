@@ -255,21 +255,21 @@ export default function Home() {
 
         {/* WHY CHOOSE US */}
         <section className="py-16 sm:py-24 lg:py-32 bg-[#2f5d3a] text-white relative overflow-hidden" aria-label="Why choose Thulasi Theertham">
-          <div className="absolute inset-0 bg-leaf-pattern opacity-30" />
+          <div className="absolute inset-0 bg-leaf-pattern opacity-20" />
           <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[#d4a93a]/10 blur-3xl" />
           <div className="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[#a4471f]/10 blur-3xl" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <div className="max-w-3xl mb-10 sm:mb-14">
               <div className="mb-3 sm:mb-4">
-                <Badge variant="outline" className="border-[#d4a93a]/50 text-[#d4a93a] bg-[#d4a93a]/10">
+                <Badge variant="outline" className="border-[#d4a93a] text-[#d4a93a] bg-[#d4a93a]/15">
                   <Heart className="h-3 w-3 mr-1.5" /> Why Thulasitheertham
                 </Badge>
               </div>
-              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance leading-tight">
+              <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance leading-tight text-white">
                 Six reasons patients trust us with their healing
               </h2>
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed">
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed">
                 We have spent four decades quietly perfecting the art and discipline of classical Kerala Ayurveda. No spa frills, no shortcuts. Just senior vaidyas, genuine medicines, and protocols designed around you.
               </p>
             </div>
@@ -278,16 +278,16 @@ export default function Home() {
               {WHY_CHOOSE.map((w, i) => {
                 const Icon = WHY_ICONS[i] || Sparkles;
                 return (
-                  <Card key={w.title} className="h-full bg-white/5 backdrop-blur border-white/10 hover:bg-white/10 transition-colors">
+                  <Card key={w.title} className="h-full bg-white/10 backdrop-blur border-white/20 hover:bg-white/15 transition-colors">
                     <CardContent className="p-5 sm:p-7">
                       <div className="flex items-center gap-3 mb-3 sm:mb-4">
                         <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-[#d4a93a] text-[#1f1810] flex items-center justify-center">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="text-2xl sm:text-3xl font-light text-white/30 tabular-nums lining-nums">0{i + 1}</span>
+                        <span className="text-2xl sm:text-3xl font-light text-white/50 tabular-nums lining-nums">0{i + 1}</span>
                       </div>
-                      <h3 className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold mb-2">{w.title}</h3>
-                      <p className="text-white/70 text-sm leading-relaxed">{w.desc}</p>
+                      <h3 className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold mb-2 text-white">{w.title}</h3>
+                      <p className="text-white/90 text-sm leading-relaxed">{w.desc}</p>
                     </CardContent>
                   </Card>
                 );
@@ -441,17 +441,17 @@ export default function Home() {
               <h2 className="font-[family-name:var(--font-serif-display)] text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance leading-tight">
                 In their own words
               </h2>
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/75 leading-relaxed">
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-white/90 leading-relaxed">
                 Real patients, real outcomes. These are unedited accounts from people who came to Thulasi Theertham with chronic conditions and left with measurable relief.
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
               {TESTIMONIALS.map((t) => (
-                <Card key={t.name} className="h-full bg-white/5 backdrop-blur border-white/15 overflow-hidden">
+                <Card key={t.name} className="h-full bg-white/10 backdrop-blur border-white/20 overflow-hidden">
                   <CardContent className="p-0">
                     {/* Top: photo + name + rating */}
-                    <div className="flex items-center gap-4 p-5 sm:p-6 border-b border-white/10">
+                    <div className="flex items-center gap-4 p-5 sm:p-6 border-b border-white/20">
                       {t.photo ? (
                         <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full overflow-hidden ring-2 ring-[#d4a93a]/40 shrink-0">
                           <img
@@ -470,8 +470,8 @@ export default function Home() {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <div className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold">{t.name}</div>
-                        <div className="text-sm text-white/70">{t.role}, {t.location}</div>
+                        <div className="font-[family-name:var(--font-serif-display)] text-lg sm:text-xl font-semibold text-white">{t.name}</div>
+                        <div className="text-sm text-white/85">{t.role}, {t.location}</div>
                         <div className="flex mt-1.5">
                           {[...Array(t.rating)].map((_, i) => (
                             <Star key={i} className="h-3.5 w-3.5 fill-[#d4a93a] text-[#d4a93a]" />

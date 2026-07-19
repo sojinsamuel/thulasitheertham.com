@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { HERO_SIDE_CARD, CONTACT } from "@/lib/site-content";
+import { OpenStatus } from "./OpenStatus";
 
 export function HeroSideCard() {
   const [sent, setSent] = useState(false);
@@ -18,16 +19,9 @@ export function HeroSideCard() {
 
   return (
     <div className="relative bg-white rounded-2xl shadow-2xl border border-[#2f5d3a]/10 overflow-hidden">
-      {/* Top accent strip */}
-      <div className="bg-[#2f5d3a] text-white px-5 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4a93a] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#d4a93a]"></span>
-          </span>
-          <span className="text-xs font-medium uppercase tracking-wider">Open now</span>
-        </div>
-        <span className="text-[11px] sm:text-xs text-white/80 tabular-nums lining-nums">Mon to Sat 9:30 AM to 5:30 PM</span>
+      {/* Top accent strip with dynamic Open/Closed status */}
+      <div className="bg-[#2f5d3a] text-white px-5 sm:px-6 py-3">
+        <OpenStatus />
       </div>
 
       <div className="p-5 sm:p-7">
